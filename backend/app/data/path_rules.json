@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "network_share",
+      "risk": "high",
+      "default_score": 10,
+      "meaning": "Remote or UNC locations are difficult to trust and are common execution staging areas.",
+      "patterns": {
+        "windows": ["^\\\\\\\\"],
+        "unix": ["^//", "^/net/"]
+      }
+    },
+    {
+      "name": "temp_dir",
+      "risk": "high",
+      "default_score": 15,
+      "meaning": "Temporary directories are writable and frequently used for dropped payloads.",
+      "patterns": {
+        "windows": ["(?:^|\\\\)(?:temp|tmp)(?:\\\\|$)"],
+        "unix": ["^/tmp(?:/|$)", "^/var/tmp(?:/|$)"]
+      }
+    },
+    {
+      "name": "appdata_dir",
+      "risk": "high",
+      "default_score": 20,
+      "meaning": "Per-user AppData is writable and commonly used for persistence or payload staging.",
+      "patterns": {
+        "windows": ["\\\\appdata(?:\\\\|$)"],
+        "unix": ["(?:^|/)\\.config(?:/|$)"]
+      }
+    },
+    {
+      "name": "programdata_dir",
+      "risk": "high",
+      "default_score": 25,
+      "meaning": "Shared ProgramData is a legitimate application location but is writable and can hide persistence.",
+      "patterns": {
+        "windows": ["\\\\programdata(?:\\\\|$)"],
+        "unix": ["^/var/lib(?:/|$)"]
+      }
+    },
+    {
+      "name": "system_dir",
+      "risk": "low",
+      "default_score": 80,
+      "meaning": "OS-managed system directories are the expected home for core binaries.",
+      "patterns": {
+        "windows": ["(?:^|\\\\)windows\\\\(?:system32|syswow64|system)(?:\\\\|$)"],
+        "unix": ["^/(?:bin|sbin|usr/bin|usr/sbin)(?:/|$)"]
+      }
+    },
+    {
+      "name": "program_files",
+      "risk": "low",
+      "default_score": 75,
+      "meaning": "Installed applications commonly live under Program Files or managed application prefixes.",
+      "patterns": {
+        "windows": ["\\\\program files(?: \\(x86\\))?(?:\\\\|$)"],
+        "unix": ["^/(?:usr/local/bin|opt)(?:/|$)"]
+      }
+    },
+    {
+      "name": "user_profile_root",
+      "risk": "medium",
+      "default_score": 45,
+      "meaning": "User profile roots contain legitimate tools but are broadly writable and harder to trust.",
+      "patterns": {
+        "windows": ["\\\\users\\\\[^\\\\]+(?:\\\\|$)"],
+        "unix": ["^/(?:home|users)/[^/]+(?:/|$)"]
+      }
+    },
+    {
+      "name": "unknown",
+      "risk": "medium",
+      "default_score": 50,
+      "meaning": "No known location signal was found.",
+      "patterns": {
+        "windows": [],
+        "unix": []
+      }
+    }
+  ]
+}

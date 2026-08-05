@@ -1,0 +1,71 @@
+[
+  {
+    "filename": "cmd.exe",
+    "canonical_paths": [
+      "C:\\Windows\\System32\\cmd.exe",
+      "C:\\Windows\\SysWOW64\\cmd.exe"
+    ],
+    "os": "windows",
+    "product_name": "Windows Command Processor",
+    "vendor": "Microsoft",
+    "description": "The Windows command interpreter.",
+    "expected_signer": "Microsoft Windows publisher signature expected.",
+    "known_misuse_notes": "Common LOLBin for command execution and scripting; review encoded or unusual command lines.",
+    "tags": ["system_binary", "lolbin"]
+  },
+  {
+    "filename": "powershell.exe",
+    "canonical_paths": [
+      "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe"
+    ],
+    "os": "windows",
+    "product_name": "Windows PowerShell",
+    "vendor": "Microsoft",
+    "description": "The Windows PowerShell command-line shell and scripting environment.",
+    "expected_signer": "Microsoft Windows publisher signature expected.",
+    "known_misuse_notes": "Frequently abused for download, execution, and defense evasion; see ATT&CK T1059.001.",
+    "tags": ["system_binary", "lolbin", "scripting"]
+  },
+  {
+    "filename": "wscript.exe",
+    "canonical_paths": [
+      "C:\\Windows\\System32\\wscript.exe",
+      "C:\\Windows\\SysWOW64\\wscript.exe"
+    ],
+    "os": "windows",
+    "product_name": "Windows Script Host",
+    "vendor": "Microsoft",
+    "description": "A Windows Script Host executable for script-based automation.",
+    "expected_signer": "Microsoft Windows publisher signature expected.",
+    "known_misuse_notes": "Can execute malicious VBScript or JScript files; see ATT&CK T1059.005.",
+    "tags": ["system_binary", "lolbin", "scripting"]
+  },
+  {
+    "filename": "explorer.exe",
+    "canonical_paths": [
+      "C:\\Windows\\explorer.exe"
+    ],
+    "os": "windows",
+    "product_name": "Windows Explorer",
+    "vendor": "Microsoft",
+    "description": "The Windows shell and file management process.",
+    "expected_signer": "Microsoft Windows publisher signature expected.",
+    "known_misuse_notes": "Unexpected child processes, paths, or command-line arguments can indicate masquerading or abuse.",
+    "tags": ["system_binary", "shell"]
+  },
+  {
+    "filename": "bash",
+    "canonical_paths": [
+      "/bin/bash",
+      "/usr/bin/bash"
+    ],
+    "os": "linux",
+    "product_name": "Bourne Again Shell",
+    "vendor": "GNU",
+    "description": "A common Unix shell and command interpreter.",
+    "expected_signer": null,
+    "known_misuse_notes": "Review scripts and parent processes when used for unexpected command execution.",
+    "tags": ["system_binary", "shell", "scripting"]
+  }
+]

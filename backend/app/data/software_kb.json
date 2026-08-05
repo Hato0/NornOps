@@ -1,0 +1,375 @@
+[
+  {
+    "filename": "anydesk.exe",
+    "canonical_paths": [
+      "%ProgramFiles(x86)%\\AnyDesk\\AnyDesk.exe",
+      "%ProgramFiles%\\AnyDesk\\AnyDesk.exe",
+      "%ProgramData%\\AnyDesk\\AnyDesk.exe"
+    ],
+    "os": "windows",
+    "product_name": "AnyDesk",
+    "vendor": "AnyDesk Software GmbH",
+    "description": "Remote desktop / RMM client.",
+    "expected_signer": "AnyDesk Software GmbH",
+    "known_misuse_notes": "Legitimate remote access; unexpected path or unsigned copy can indicate abuse.",
+    "tags": ["remote_access", "third_party", "rmm"]
+  },
+  {
+    "filename": "teamviewer.exe",
+    "canonical_paths": [
+      "%ProgramFiles(x86)%\\TeamViewer\\TeamViewer.exe",
+      "%ProgramFiles%\\TeamViewer\\TeamViewer.exe"
+    ],
+    "os": "windows",
+    "product_name": "TeamViewer",
+    "vendor": "TeamViewer Germany GmbH",
+    "description": "Remote support and desktop sharing client.",
+    "expected_signer": "TeamViewer Germany GmbH",
+    "known_misuse_notes": "Common dual-use RMM; verify install path and signer.",
+    "tags": ["remote_access", "third_party", "rmm"]
+  },
+  {
+    "filename": "rustdesk.exe",
+    "canonical_paths": [
+      "%ProgramFiles%\\RustDesk\\rustdesk.exe",
+      "%LOCALAPPDATA%\\Programs\\RustDesk\\rustdesk.exe"
+    ],
+    "os": "windows",
+    "product_name": "RustDesk",
+    "vendor": "RustDesk",
+    "description": "Open-source remote desktop client.",
+    "expected_signer": null,
+    "known_misuse_notes": "Remote access tool; unexpected portable copies are higher risk.",
+    "tags": ["remote_access", "third_party", "rmm"]
+  },
+  {
+    "filename": "remoting_host.exe",
+    "canonical_paths": [
+      "%ProgramFiles(x86)%\\Google\\Chrome Remote Desktop\\CurrentVersion\\remoting_host.exe",
+      "%ProgramFiles%\\Google\\Chrome Remote Desktop\\CurrentVersion\\remoting_host.exe"
+    ],
+    "os": "windows",
+    "product_name": "Chrome Remote Desktop Host",
+    "vendor": "Google LLC",
+    "description": "Google Chrome Remote Desktop host service binary.",
+    "expected_signer": "Google LLC",
+    "known_misuse_notes": null,
+    "tags": ["remote_access", "third_party"]
+  },
+  {
+    "filename": "teams.exe",
+    "canonical_paths": [
+      "%LOCALAPPDATA%\\Microsoft\\Teams\\current\\Teams.exe",
+      "%LOCALAPPDATA%\\Microsoft\\Teams\\Update.exe",
+      "%ProgramFiles(x86)%\\Teams Installer\\Teams.exe",
+      "%LOCALAPPDATA%\\Microsoft\\WindowsApps\\ms-teams.exe"
+    ],
+    "os": "windows",
+    "product_name": "Microsoft Teams",
+    "vendor": "Microsoft Corporation",
+    "description": "Microsoft Teams collaboration client.",
+    "expected_signer": "Microsoft Corporation",
+    "known_misuse_notes": null,
+    "tags": ["collaboration", "office", "third_party"]
+  },
+  {
+    "filename": "ms-teams.exe",
+    "canonical_paths": [
+      "%LOCALAPPDATA%\\Microsoft\\WindowsApps\\ms-teams.exe",
+      "%ProgramFiles%\\WindowsApps\\MSTeams_*\\ms-teams.exe"
+    ],
+    "os": "windows",
+    "product_name": "Microsoft Teams (new)",
+    "vendor": "Microsoft Corporation",
+    "description": "New Microsoft Teams client.",
+    "expected_signer": "Microsoft Corporation",
+    "known_misuse_notes": null,
+    "tags": ["collaboration", "office", "third_party"]
+  },
+  {
+    "filename": "slack.exe",
+    "canonical_paths": [
+      "%LOCALAPPDATA%\\slack\\slack.exe",
+      "%LOCALAPPDATA%\\slack\\app-*\\slack.exe"
+    ],
+    "os": "windows",
+    "product_name": "Slack",
+    "vendor": "Slack Technologies",
+    "description": "Slack desktop collaboration client.",
+    "expected_signer": "Slack Technologies, LLC",
+    "known_misuse_notes": null,
+    "tags": ["collaboration", "third_party"]
+  },
+  {
+    "filename": "zoom.exe",
+    "canonical_paths": [
+      "%APPDATA%\\Zoom\\bin\\Zoom.exe",
+      "%ProgramFiles%\\Zoom\\bin\\Zoom.exe"
+    ],
+    "os": "windows",
+    "product_name": "Zoom",
+    "vendor": "Zoom Video Communications",
+    "description": "Zoom meetings client.",
+    "expected_signer": "Zoom Video Communications, Inc.",
+    "known_misuse_notes": null,
+    "tags": ["collaboration", "third_party"]
+  },
+  {
+    "filename": "discord.exe",
+    "canonical_paths": [
+      "%LOCALAPPDATA%\\Discord\\Update.exe",
+      "%LOCALAPPDATA%\\Discord\\app-*\\Discord.exe"
+    ],
+    "os": "windows",
+    "product_name": "Discord",
+    "vendor": "Discord Inc.",
+    "description": "Discord desktop client.",
+    "expected_signer": "Discord Inc.",
+    "known_misuse_notes": null,
+    "tags": ["collaboration", "third_party"]
+  },
+  {
+    "filename": "excel.exe",
+    "canonical_paths": [
+      "%ProgramFiles%\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+      "%ProgramFiles(x86)%\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+      "%ProgramFiles%\\Microsoft Office\\Office16\\EXCEL.EXE",
+      "%ProgramFiles(x86)%\\Microsoft Office\\Office16\\EXCEL.EXE",
+      "%ProgramFiles%\\Microsoft Office\\Office15\\EXCEL.EXE"
+    ],
+    "os": "windows",
+    "product_name": "Microsoft Excel",
+    "vendor": "Microsoft Corporation",
+    "description": "Microsoft Excel spreadsheet application.",
+    "expected_signer": "Microsoft Corporation",
+    "known_misuse_notes": null,
+    "tags": ["office", "third_party"]
+  },
+  {
+    "filename": "winword.exe",
+    "canonical_paths": [
+      "%ProgramFiles%\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+      "%ProgramFiles(x86)%\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+      "%ProgramFiles%\\Microsoft Office\\Office16\\WINWORD.EXE",
+      "%ProgramFiles(x86)%\\Microsoft Office\\Office16\\WINWORD.EXE"
+    ],
+    "os": "windows",
+    "product_name": "Microsoft Word",
+    "vendor": "Microsoft Corporation",
+    "description": "Microsoft Word document processor.",
+    "expected_signer": "Microsoft Corporation",
+    "known_misuse_notes": null,
+    "tags": ["office", "third_party"]
+  },
+  {
+    "filename": "powerpnt.exe",
+    "canonical_paths": [
+      "%ProgramFiles%\\Microsoft Office\\root\\Office16\\POWERPNT.EXE",
+      "%ProgramFiles(x86)%\\Microsoft Office\\root\\Office16\\POWERPNT.EXE",
+      "%ProgramFiles%\\Microsoft Office\\Office16\\POWERPNT.EXE"
+    ],
+    "os": "windows",
+    "product_name": "Microsoft PowerPoint",
+    "vendor": "Microsoft Corporation",
+    "description": "Microsoft PowerPoint presentation application.",
+    "expected_signer": "Microsoft Corporation",
+    "known_misuse_notes": null,
+    "tags": ["office", "third_party"]
+  },
+  {
+    "filename": "outlook.exe",
+    "canonical_paths": [
+      "%ProgramFiles%\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE",
+      "%ProgramFiles(x86)%\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE",
+      "%ProgramFiles%\\Microsoft Office\\Office16\\OUTLOOK.EXE"
+    ],
+    "os": "windows",
+    "product_name": "Microsoft Outlook",
+    "vendor": "Microsoft Corporation",
+    "description": "Microsoft Outlook mail and calendar client.",
+    "expected_signer": "Microsoft Corporation",
+    "known_misuse_notes": null,
+    "tags": ["office", "third_party"]
+  },
+  {
+    "filename": "cursor.exe",
+    "canonical_paths": [
+      "%LOCALAPPDATA%\\Programs\\cursor\\Cursor.exe",
+      "%LOCALAPPDATA%\\Programs\\Cursor\\Cursor.exe"
+    ],
+    "os": "windows",
+    "product_name": "Cursor",
+    "vendor": "Anysphere",
+    "description": "Cursor AI-assisted code editor.",
+    "expected_signer": "Anysphere, Inc.",
+    "known_misuse_notes": null,
+    "tags": ["ide", "developer", "third_party"]
+  },
+  {
+    "filename": "code.exe",
+    "canonical_paths": [
+      "%LOCALAPPDATA%\\Programs\\Microsoft VS Code\\Code.exe",
+      "%ProgramFiles%\\Microsoft VS Code\\Code.exe",
+      "%ProgramFiles(x86)%\\Microsoft VS Code\\Code.exe"
+    ],
+    "os": "windows",
+    "product_name": "Visual Studio Code",
+    "vendor": "Microsoft Corporation",
+    "description": "Visual Studio Code editor.",
+    "expected_signer": "Microsoft Corporation",
+    "known_misuse_notes": null,
+    "tags": ["ide", "developer", "third_party"]
+  },
+  {
+    "filename": "idea64.exe",
+    "canonical_paths": [
+      "%ProgramFiles%\\JetBrains\\IntelliJ IDEA *\\bin\\idea64.exe",
+      "%LOCALAPPDATA%\\Programs\\IntelliJ IDEA\\bin\\idea64.exe"
+    ],
+    "os": "windows",
+    "product_name": "IntelliJ IDEA",
+    "vendor": "JetBrains",
+    "description": "JetBrains IntelliJ IDEA IDE.",
+    "expected_signer": "JetBrains s.r.o.",
+    "known_misuse_notes": null,
+    "tags": ["ide", "developer", "third_party"]
+  },
+  {
+    "filename": "windowsterminal.exe",
+    "canonical_paths": [
+      "%LOCALAPPDATA%\\Microsoft\\WindowsApps\\wt.exe",
+      "%ProgramFiles%\\WindowsApps\\Microsoft.WindowsTerminal_*\\WindowsTerminal.exe"
+    ],
+    "os": "windows",
+    "product_name": "Windows Terminal",
+    "vendor": "Microsoft Corporation",
+    "description": "Windows Terminal host.",
+    "expected_signer": "Microsoft Corporation",
+    "known_misuse_notes": null,
+    "tags": ["shell", "developer", "third_party"]
+  },
+  {
+    "filename": "wt.exe",
+    "canonical_paths": [
+      "%LOCALAPPDATA%\\Microsoft\\WindowsApps\\wt.exe"
+    ],
+    "os": "windows",
+    "product_name": "Windows Terminal (launcher)",
+    "vendor": "Microsoft Corporation",
+    "description": "Windows Terminal App Execution Alias.",
+    "expected_signer": "Microsoft Corporation",
+    "known_misuse_notes": null,
+    "tags": ["shell", "developer", "third_party"]
+  },
+  {
+    "filename": "chrome.exe",
+    "canonical_paths": [
+      "%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe",
+      "%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe",
+      "%LOCALAPPDATA%\\Google\\Chrome\\Application\\chrome.exe"
+    ],
+    "os": "windows",
+    "product_name": "Google Chrome",
+    "vendor": "Google LLC",
+    "description": "Google Chrome web browser.",
+    "expected_signer": "Google LLC",
+    "known_misuse_notes": null,
+    "tags": ["browser", "third_party"]
+  },
+  {
+    "filename": "msedge.exe",
+    "canonical_paths": [
+      "%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe",
+      "%ProgramFiles%\\Microsoft\\Edge\\Application\\msedge.exe"
+    ],
+    "os": "windows",
+    "product_name": "Microsoft Edge",
+    "vendor": "Microsoft Corporation",
+    "description": "Microsoft Edge web browser.",
+    "expected_signer": "Microsoft Corporation",
+    "known_misuse_notes": null,
+    "tags": ["browser", "third_party"]
+  },
+  {
+    "filename": "firefox.exe",
+    "canonical_paths": [
+      "%ProgramFiles%\\Mozilla Firefox\\firefox.exe",
+      "%ProgramFiles(x86)%\\Mozilla Firefox\\firefox.exe"
+    ],
+    "os": "windows",
+    "product_name": "Mozilla Firefox",
+    "vendor": "Mozilla Corporation",
+    "description": "Mozilla Firefox web browser.",
+    "expected_signer": "Mozilla Corporation",
+    "known_misuse_notes": null,
+    "tags": ["browser", "third_party"]
+  },
+  {
+    "filename": "notepad++.exe",
+    "canonical_paths": [
+      "%ProgramFiles%\\Notepad++\\notepad++.exe",
+      "%ProgramFiles(x86)%\\Notepad++\\notepad++.exe"
+    ],
+    "os": "windows",
+    "product_name": "Notepad++",
+    "vendor": "Don Ho",
+    "description": "Notepad++ text editor.",
+    "expected_signer": null,
+    "known_misuse_notes": null,
+    "tags": ["editor", "third_party"]
+  },
+  {
+    "filename": "7zfm.exe",
+    "canonical_paths": [
+      "%ProgramFiles%\\7-Zip\\7zFM.exe",
+      "%ProgramFiles(x86)%\\7-Zip\\7zFM.exe"
+    ],
+    "os": "windows",
+    "product_name": "7-Zip File Manager",
+    "vendor": "Igor Pavlov",
+    "description": "7-Zip archive manager UI.",
+    "expected_signer": null,
+    "known_misuse_notes": null,
+    "tags": ["utility", "third_party"]
+  },
+  {
+    "filename": "teams",
+    "canonical_paths": [
+      "/Applications/Microsoft Teams.app/Contents/MacOS/Teams",
+      "/Applications/Microsoft Teams (work or school).app/Contents/MacOS/MSTeams"
+    ],
+    "os": "macos",
+    "product_name": "Microsoft Teams",
+    "vendor": "Microsoft Corporation",
+    "description": "Microsoft Teams for macOS.",
+    "expected_signer": "Microsoft Corporation",
+    "known_misuse_notes": null,
+    "tags": ["collaboration", "office", "third_party"]
+  },
+  {
+    "filename": "cursor",
+    "canonical_paths": [
+      "/Applications/Cursor.app/Contents/MacOS/Cursor"
+    ],
+    "os": "macos",
+    "product_name": "Cursor",
+    "vendor": "Anysphere",
+    "description": "Cursor editor for macOS.",
+    "expected_signer": "Anysphere, Inc.",
+    "known_misuse_notes": null,
+    "tags": ["ide", "developer", "third_party"]
+  },
+  {
+    "filename": "google chrome",
+    "canonical_paths": [
+      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    ],
+    "os": "macos",
+    "product_name": "Google Chrome",
+    "vendor": "Google LLC",
+    "description": "Google Chrome for macOS.",
+    "expected_signer": "Google LLC",
+    "known_misuse_notes": null,
+    "tags": ["browser", "third_party"]
+  }
+]

@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-panel-strong: var(--panel-strong);
+  --color-elevated: var(--elevated);
+  --color-nav: var(--nav);
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-edge: var(--edge);
+  --color-edge-strong: var(--edge-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-glow-a: var(--glow-a);
+  --color-glow-b: var(--glow-b);
+}
+
+/* Light — cool paper + teal accent (default before .dark) */
+:root {
+  color-scheme: light;
+  --canvas: #eef3f6;
+  --panel: #ffffff;
+  --panel-strong: #f7fafc;
+  --elevated: #e4ebf0;
+  --nav: rgba(255, 255, 255, 0.86);
+  --fg: #0f1c24;
+  --fg-secondary: #2a3b46;
+  --muted: #5a6c78;
+  --faint: #8494a0;
+  --edge: rgba(15, 28, 36, 0.12);
+  --edge-strong: rgba(15, 28, 36, 0.2);
+  --accent: #0f766e;
+  --accent-hover: #0d9488;
+  --accent-fg: #ffffff;
+  --glow-a: rgba(13, 148, 136, 0.14);
+  --glow-b: rgba(14, 116, 144, 0.1);
+  --canvas-top: #f5f8fa;
+  --canvas-mid: #eef3f6;
+  --canvas-bottom: #e8eef2;
+}
+
+/* Dark — deep ink + cyan/teal glow */
+.dark {
+  color-scheme: dark;
+  --canvas: #071018;
+  --panel: rgba(14, 26, 36, 0.72);
+  --panel-strong: #0e1a24;
+  --elevated: #162532;
+  --nav: rgba(7, 16, 24, 0.78);
+  --fg: #e8f0f4;
+  --fg-secondary: #c5d2db;
+  --muted: #8aa0ae;
+  --faint: #617687;
+  --edge: rgba(148, 178, 196, 0.16);
+  --edge-strong: rgba(148, 178, 196, 0.28);
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-fg: #042f2e;
+  --glow-a: rgba(45, 212, 191, 0.12);
+  --glow-b: rgba(56, 189, 248, 0.1);
+  --canvas-top: #050d14;
+  --canvas-mid: #0a1620;
+  --canvas-bottom: #050d14;
+}
+
+body {
+  @apply bg-canvas text-fg antialiased;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 10% -10%, var(--glow-a), transparent 55%),
+    radial-gradient(ellipse 70% 45% at 95% 0%, var(--glow-b), transparent 50%),
+    linear-gradient(180deg, var(--canvas-top) 0%, var(--canvas-mid) 45%, var(--canvas-bottom) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+}

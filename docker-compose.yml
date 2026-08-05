@@ -1,0 +1,146 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - nornops
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - nornops
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-60}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      VIRUSTOTAL_API_KEY: ${VIRUSTOTAL_API_KEY:-}
+      ABUSEIPDB_API_KEY: ${ABUSEIPDB_API_KEY:-}
+      ANYRUN_API_KEY: ${ANYRUN_API_KEY:-}
+      GREYNOISE_API_KEY: ${GREYNOISE_API_KEY:-}
+      OTX_API_KEY: ${OTX_API_KEY:-}
+      THREATFOX_API_KEY: ${THREATFOX_API_KEY:-}
+      URLHAUS_API_KEY: ${URLHAUS_API_KEY:-}
+      URLHAUS_ENABLED: ${URLHAUS_ENABLED:-false}
+      VIRUSTOTAL_TIMEOUT_SECONDS: ${VIRUSTOTAL_TIMEOUT_SECONDS:-10}
+      ABUSEIPDB_TIMEOUT_SECONDS: ${ABUSEIPDB_TIMEOUT_SECONDS:-10}
+      ABUSEIPDB_MAX_AGE_DAYS: ${ABUSEIPDB_MAX_AGE_DAYS:-90}
+      ANYRUN_TIMEOUT_SECONDS: ${ANYRUN_TIMEOUT_SECONDS:-10}
+      GREYNOISE_TIMEOUT_SECONDS: ${GREYNOISE_TIMEOUT_SECONDS:-10}
+      OTX_TIMEOUT_SECONDS: ${OTX_TIMEOUT_SECONDS:-10}
+      THREATFOX_TIMEOUT_SECONDS: ${THREATFOX_TIMEOUT_SECONDS:-10}
+      URLHAUS_TIMEOUT_SECONDS: ${URLHAUS_TIMEOUT_SECONDS:-10}
+      ENRICHMENT_TIMEOUT_SECONDS: ${ENRICHMENT_TIMEOUT_SECONDS:-15}
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+      NVIDIA_BASE_URL: ${NVIDIA_BASE_URL:-https://integrate.api.nvidia.com/v1}
+      NVIDIA_MODEL: ${NVIDIA_MODEL:-nvidia/llama-3.3-nemotron-super-49b-v1.5}
+      NVIDIA_TIMEOUT_SECONDS: ${NVIDIA_TIMEOUT_SECONDS:-90}
+      NVIDIA_MAX_TOKENS: ${NVIDIA_MAX_TOKENS:-512}
+      NVIDIA_AI_CONTEXT_ENABLED: ${NVIDIA_AI_CONTEXT_ENABLED:-true}
+      NORNOPS_EDITION: ${NORNOPS_EDITION:-self_hosted}
+      ENTITLEMENTS_ENTRYPOINT: ${ENTITLEMENTS_ENTRYPOINT:-}
+      BILLING_ENTRYPOINT: ${BILLING_ENTRYPOINT:-}
+      EXTRA_ROUTERS_ENTRYPOINT: ${EXTRA_ROUTERS_ENTRYPOINT:-}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      CACHE_ENABLED: ${CACHE_ENABLED:-true}
+      CACHE_TTL_SECONDS: ${CACHE_TTL_SECONDS:-3600}
+      CACHE_TTL_NOT_FOUND_SECONDS: ${CACHE_TTL_NOT_FOUND_SECONDS:-300}
+      VERDICT_CACHE_TTL_SECONDS: ${VERDICT_CACHE_TTL_SECONDS:-86400}
+      REDIS_SOCKET_TIMEOUT_SECONDS: ${REDIS_SOCKET_TIMEOUT_SECONDS:-1}
+      SITE_META_ENABLED: ${SITE_META_ENABLED:-true}
+      SITE_META_TIMEOUT_SECONDS: ${SITE_META_TIMEOUT_SECONDS:-8}
+      SITE_IDENTITY_ENABLED: ${SITE_IDENTITY_ENABLED:-true}
+      SITE_IDENTITY_TIMEOUT_SECONDS: ${SITE_IDENTITY_TIMEOUT_SECONDS:-6}
+      XCYCLOPEDIA_KB_URL: ${XCYCLOPEDIA_KB_URL:-https://raw.githubusercontent.com/strontic/xcyclopedia/master/output/strontic-xcyclopedia.json.zip}
+      LOLBAS_KB_URL: ${LOLBAS_KB_URL:-https://lolbas-project.github.io/api/lolbas.json}
+      GTFOBINS_KB_URL: ${GTFOBINS_KB_URL:-https://gtfobins.github.io/api.json}
+      NSRL_KB_PATH: ${NSRL_KB_PATH:-}
+      NSRL_KB_LIMIT: ${NSRL_KB_LIMIT:-50000}
+      WINGET_PKGS_PATH: ${WINGET_PKGS_PATH:-}
+      WINGET_PACKAGE_ALLOWLIST: ${WINGET_PACKAGE_ALLOWLIST:-AnyDeskSoftwareGmbH.AnyDesk,TeamViewer.TeamViewer,Microsoft.Teams,Microsoft.VisualStudioCode,Anysphere.Cursor,SlackTechnologies.Slack,Zoom.Zoom,Discord.Discord,Google.Chrome,Mozilla.Firefox,Microsoft.Edge}
+      KB_UPDATE_INTERVAL_SECONDS: ${KB_UPDATE_INTERVAL_SECONDS:-86400}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    # No host port publish — Dokploy/Traefik routes by domain to container port 8000.
+    expose:
+      - "8000"
+    networks:
+      - nornops
+      - dokploy-network
+
+  kb-updater:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    entrypoint: ["python", "scripts/update_kb.py", "--loop"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      XCYCLOPEDIA_KB_URL: ${XCYCLOPEDIA_KB_URL:-https://raw.githubusercontent.com/strontic/xcyclopedia/master/output/strontic-xcyclopedia.json.zip}
+      LOLBAS_KB_URL: ${LOLBAS_KB_URL:-https://lolbas-project.github.io/api/lolbas.json}
+      GTFOBINS_KB_URL: ${GTFOBINS_KB_URL:-https://gtfobins.github.io/api.json}
+      NSRL_KB_PATH: ${NSRL_KB_PATH:-}
+      NSRL_KB_LIMIT: ${NSRL_KB_LIMIT:-50000}
+      WINGET_PKGS_PATH: ${WINGET_PKGS_PATH:-}
+      WINGET_PACKAGE_ALLOWLIST: ${WINGET_PACKAGE_ALLOWLIST:-AnyDeskSoftwareGmbH.AnyDesk,TeamViewer.TeamViewer,Microsoft.Teams,Microsoft.VisualStudioCode,Anysphere.Cursor,SlackTechnologies.Slack,Zoom.Zoom,Discord.Discord,Google.Chrome,Mozilla.Firefox,Microsoft.Edge}
+      KB_UPDATE_INTERVAL_SECONDS: ${KB_UPDATE_INTERVAL_SECONDS:-86400}
+    depends_on:
+      db:
+        condition: service_healthy
+      backend:
+        condition: service_started
+    networks:
+      - nornops
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Empty = browser uses same origin; Next.js rewrites proxy to backend.
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
+        NEXT_PUBLIC_NORNOPS_EDITION: ${NEXT_PUBLIC_NORNOPS_EDITION:-self_hosted}
+        INTERNAL_API_URL: ${INTERNAL_API_URL:-http://backend:8000}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    expose:
+      - "3000"
+    networks:
+      - nornops
+      - dokploy-network
+
+volumes:
+  db_data:
+
+networks:
+  nornops:
+  # Required so Traefik (Dokploy) can reach frontend/backend. Create locally if missing:
+  #   docker network create dokploy-network
+  dokploy-network:
+    external: true
