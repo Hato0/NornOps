@@ -226,7 +226,7 @@ python scripts/update_kb.py --only software
 - [ ] Additional enrichment sources
 
 ---
-[![Buy Me a Coffee](https://shields.io)](https://buymeacoffee.com/hato0)
+[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/hato0)
 
 <div align="center">
 <sub>Built for SOC analysts — keep it simple, keep it fast.</sub>
