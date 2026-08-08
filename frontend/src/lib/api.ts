@@ -144,7 +144,6 @@ export type Verdict = {
     risk_adjustment: number;
     suggested_label: string | null;
     confidence: number;
-    model: string | null;
     error: string | null;
     site_category?: string | null;
     site_summary?: string | null;

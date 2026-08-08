@@ -71,7 +71,10 @@ export default function PricingPage() {
         },
         token,
       );
-      window.location.href = url;
+      if (typeof url !== "string" || !url.startsWith("https://")) {
+        throw new Error("Checkout did not return a valid Stripe URL. Check Stripe env keys/prices.");
+      }
+      window.location.assign(url);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Checkout failed.");
       setBusyPlan(null);
@@ -89,7 +92,10 @@ export default function PricingPage() {
         },
         token,
       );
-      window.location.href = url;
+      if (typeof url !== "string" || !url.startsWith("https://")) {
+        throw new Error("Billing portal did not return a valid Stripe URL.");
+      }
+      window.location.assign(url);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not open billing portal.");
       setBusyPlan(null);

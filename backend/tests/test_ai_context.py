@@ -162,7 +162,7 @@ def test_summarize_ioc_context_handles_null_content(monkeypatch) -> None:
         )
 
     assert result is not None
-    assert result.error == "NVIDIA response was not valid JSON"
+    assert result.error == "AI response could not be parsed"
     assert result.summary == ""
 
 

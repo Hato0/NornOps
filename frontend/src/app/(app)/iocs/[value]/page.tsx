@@ -496,8 +496,8 @@ export default function IocDetailPage() {
               ? [
                   "Querying threat intel sources…",
                   "Collecting community comments…",
-                  "Building NVIDIA AI context summary…",
-                  "Almost done — large models can take up to a minute…",
+                  "Building AI context summary…",
+                  "Almost done — this can take up to a minute…",
                 ]
               : [
                   "Querying threat intel sources…",
@@ -705,14 +705,13 @@ export default function IocDetailPage() {
 
           {verdict?.ai_context?.summary && !verdict.ai_context.error && (
             <Section title="Analyst AI">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              {verdict.ai_context.risk_adjustment ? (
                 <p className="text-xs text-faint">
-                  {verdict.ai_context.model ?? "NVIDIA NIM"}
-                  {verdict.ai_context.risk_adjustment
-                    ? ` · score ${verdict.ai_context.risk_adjustment >= 0 ? "+" : ""}${verdict.ai_context.risk_adjustment}`
-                    : ""}
+                  Score adjustment{" "}
+                  {verdict.ai_context.risk_adjustment >= 0 ? "+" : ""}
+                  {verdict.ai_context.risk_adjustment}
                 </p>
-              </div>
+              ) : null}
               <p className="mt-2 text-sm leading-relaxed text-fg">
                 {verdict.ai_context.summary}
               </p>

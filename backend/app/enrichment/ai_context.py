@@ -379,23 +379,20 @@ def summarize_ioc_context(
         )
         return AIContextSummary(
             summary="",
-            error=f"NVIDIA request timed out after {int(settings.nvidia_timeout_seconds)}s",
-            model=settings.nvidia_model,
+            error=f"AI request timed out after {int(settings.nvidia_timeout_seconds)}s",
         )
     except httpx.HTTPError as exc:
         LOGGER.warning("NVIDIA AI context request failed: %s", exc)
         return AIContextSummary(
             summary="",
-            error=f"NVIDIA request failed: {exc}",
-            model=settings.nvidia_model,
+            error="AI request failed",
         )
 
     if response.status_code >= 400:
         LOGGER.warning("NVIDIA AI context HTTP %s: %s", response.status_code, response.text[:200])
         return AIContextSummary(
             summary="",
-            error=f"NVIDIA returned HTTP {response.status_code}",
-            model=settings.nvidia_model,
+            error="AI provider returned an error",
         )
 
     content = ""
@@ -412,8 +409,7 @@ def summarize_ioc_context(
         )
         return AIContextSummary(
             summary="",
-            error="NVIDIA response was not valid JSON",
-            model=settings.nvidia_model,
+            error="AI response could not be parsed",
         )
 
     delta = int(parsed.get("risk_adjustment") or 0)
@@ -434,7 +430,6 @@ def summarize_ioc_context(
         risk_adjustment=delta,
         suggested_label=parsed.get("suggested_label"),
         confidence=confidence,
-        model=settings.nvidia_model,
         site_category=str(site_category).strip().lower() if site_category else None,
         site_summary=site_summary,
     )

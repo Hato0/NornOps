@@ -269,8 +269,8 @@ export default function IocSearchPage() {
                 ? [
                     "Normalizing and querying VirusTotal, AbuseIPDB, GreyNoise…",
                     "Collecting community comments and sandbox context…",
-                    "Running NVIDIA AI summary for scoring context…",
-                    "This can take up to a minute for large models…",
+                    "Building AI context summary…",
+                    "This can take up to a minute…",
                   ]
                 : [
                     "Normalizing and querying VirusTotal, AbuseIPDB, GreyNoise…",

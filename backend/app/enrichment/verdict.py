@@ -1,6 +1,6 @@
 """Standardized verdict output for IOC enrichment.
 
-Assembles scoring, optional NVIDIA AI context summary, site metadata for
+Assembles scoring, optional AI context summary, site metadata for
 domain/url IOCs, and the orchestrator's per-source breakdown into one stable,
 frontend-friendly shape.
 """
@@ -42,7 +42,6 @@ class AIContextOut(BaseModel):
     risk_adjustment: int = 0
     suggested_label: str | None = None
     confidence: float = 0.0
-    model: str | None = None
     error: str | None = None
     site_category: str | None = None
     site_summary: str | None = None
@@ -136,7 +135,6 @@ def _ai_out(
         risk_adjustment=summary.risk_adjustment,
         suggested_label=summary.suggested_label,
         confidence=summary.confidence,
-        model=summary.model,
         error=summary.error,
         site_category=site_category,
         site_summary=summary.site_summary,
