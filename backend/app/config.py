@@ -1,4 +1,15 @@
+import logging
+
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+NVIDIA_HOSTED_URL = "https://integrate.api.nvidia.com/v1"
+DEFAULT_NVIDIA_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+_RETIRED_HOSTED_MODELS = {
+    "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+    "nvidia/nemotron-3-super-120b-a12b",
+}
 
 
 class Settings(BaseSettings):
@@ -56,8 +67,8 @@ class Settings(BaseSettings):
 
     # NVIDIA Build (NIM) — community-comment / context summarization for IOC scoring.
     nvidia_api_key: str | None = None
-    nvidia_base_url: str = "https://integrate.api.nvidia.com/v1"
-    nvidia_model: str = "nvidia/llama-3.3-nemotron-super-49b-v1.5"
+    nvidia_base_url: str = NVIDIA_HOSTED_URL
+    nvidia_model: str = DEFAULT_NVIDIA_MODEL
     nvidia_timeout_seconds: float = 90.0
     nvidia_max_tokens: int = 512
     nvidia_ai_context_enabled: bool = True
@@ -109,6 +120,22 @@ class Settings(BaseSettings):
     billing_entrypoint: str | None = None
     # Cloud only: ``module.path:factory`` returning list[APIRouter] (webhooks, etc.).
     extra_routers_entrypoint: str | None = None
+
+    @model_validator(mode="after")
+    def _migrate_retired_nvidia_model(self) -> "Settings":
+        # Existing Compose deployments can still pin a retired hosted model in .env.
+        # Private NIM servers may continue to serve those exact IDs.
+        if (
+            self.nvidia_base_url.rstrip("/") == NVIDIA_HOSTED_URL
+            and self.nvidia_model in _RETIRED_HOSTED_MODELS
+        ):
+            logging.getLogger(__name__).warning(
+                "NVIDIA retired %s. Using %s. Update NVIDIA_MODEL.",
+                self.nvidia_model,
+                DEFAULT_NVIDIA_MODEL,
+            )
+            self.nvidia_model = DEFAULT_NVIDIA_MODEL
+        return self
 
     @property
     def cors_origins_list(self) -> list[str]:

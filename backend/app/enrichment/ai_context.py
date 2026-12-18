@@ -1,6 +1,6 @@
 """NVIDIA NIM summarizer for multi-source IOC community/context comments.
 
-Fail-open: any API/parse failure returns None so enrichment still works on
+Fail-open: API/parse failures return an error summary so enrichment still works on
 sandbox/engine scores alone. The model may suggest a bounded score delta; it
 never exclusively decides the verdict.
 """
@@ -314,7 +314,7 @@ def summarize_ioc_context(
     site_categories: list[str] | None = None,
     client: httpx.Client | None = None,
 ) -> AIContextSummary | None:
-    """Call NVIDIA NIM and return a structured context summary, or None if disabled/failed."""
+    """Return a summary or an error, or None when disabled or lacking evidence."""
     if not settings.nvidia_ai_context_enabled or not settings.nvidia_api_key:
         return None
 
@@ -389,10 +389,17 @@ def summarize_ioc_context(
         )
 
     if response.status_code >= 400:
-        LOGGER.warning("NVIDIA AI context HTTP %s: %s", response.status_code, response.text[:200])
+        LOGGER.warning("NVIDIA AI context HTTP %s for model %s", response.status_code, settings.nvidia_model)
+        reason = {
+            401: "AI provider authentication failed",
+            403: "AI provider denied access",
+            404: "AI model or endpoint not found",
+            410: "AI model retired. Update NVIDIA_MODEL",
+            429: "AI provider rate limit reached",
+        }.get(response.status_code, "AI provider returned an error")
         return AIContextSummary(
             summary="",
-            error="AI provider returned an error",
+            error=f"{reason} (HTTP {response.status_code})",
         )
 
     content = ""

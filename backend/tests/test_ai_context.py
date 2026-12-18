@@ -5,7 +5,9 @@ from __future__ import annotations
 import json
 
 import httpx
+import pytest
 
+from app.config import DEFAULT_NVIDIA_MODEL, NVIDIA_HOSTED_URL, Settings
 from app.enrichment.ai_context import (
     _parse_model_json,
     gather_context_snippets,
@@ -94,12 +96,41 @@ def test_parse_model_json_repairs_trailing_comma_and_python_literals() -> None:
     assert parsed["confidence"] is True
 
 
+@pytest.mark.parametrize("model", [
+    "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+    "nvidia/nemotron-3-super-120b-a12b",
+])
+def test_retired_nvidia_model_migration_is_hosted_only(model) -> None:
+    hosted = Settings(nvidia_base_url=NVIDIA_HOSTED_URL + "/", nvidia_model=model)
+    private = Settings(nvidia_base_url="http://nim.local/v1", nvidia_model=model)
+    assert hosted.nvidia_model == DEFAULT_NVIDIA_MODEL
+    assert private.nvidia_model == model
+
+
+def test_nvidia_retirement_error_is_actionable_and_redacted(monkeypatch, caplog) -> None:
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "nvidia_ai_context_enabled", True)
+    monkeypatch.setattr(settings, "nvidia_api_key", "nvapi-test")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(410, json={"detail": "private upstream text"})
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        result = summarize_ioc_context(
+            _bundle_with_comments(), base_score=20, base_label="clean", client=client
+        )
+    assert result is not None
+    assert result.error == "AI model retired. Update NVIDIA_MODEL (HTTP 410)"
+    assert "private upstream text" not in caplog.text
+
+
 def test_summarize_ioc_context_parses_nvidia_json(monkeypatch) -> None:
     from app.config import settings
 
     monkeypatch.setattr(settings, "nvidia_ai_context_enabled", True)
     monkeypatch.setattr(settings, "nvidia_api_key", "nvapi-test")
-    monkeypatch.setattr(settings, "nvidia_model", "nvidia/llama-3.3-nemotron-super-49b-v1.5")
+    monkeypatch.setattr(settings, "nvidia_model", DEFAULT_NVIDIA_MODEL)
 
     payload = {
         "choices": [
@@ -121,6 +152,7 @@ def test_summarize_ioc_context_parses_nvidia_json(monkeypatch) -> None:
 
     def handler(request: httpx.Request) -> httpx.Response:
         assert "chat/completions" in str(request.url)
+        assert json.loads(request.content)["model"] == DEFAULT_NVIDIA_MODEL
         return httpx.Response(200, json=payload)
 
     transport = httpx.MockTransport(handler)
@@ -144,7 +176,6 @@ def test_summarize_ioc_context_handles_null_content(monkeypatch) -> None:
 
     monkeypatch.setattr(settings, "nvidia_ai_context_enabled", True)
     monkeypatch.setattr(settings, "nvidia_api_key", "nvapi-test")
-    monkeypatch.setattr(settings, "nvidia_model", "nvidia/llama-3.3-nemotron-super-49b-v1.5")
 
     def handler(request: httpx.Request) -> httpx.Response:
         return httpx.Response(
@@ -171,7 +202,6 @@ def test_summarize_ioc_context_parses_messy_nemotron_output(monkeypatch) -> None
 
     monkeypatch.setattr(settings, "nvidia_ai_context_enabled", True)
     monkeypatch.setattr(settings, "nvidia_api_key", "nvapi-test")
-    monkeypatch.setattr(settings, "nvidia_model", "nvidia/llama-3.3-nemotron-super-49b-v1.5")
 
     messy = """Here is the response:
 
@@ -219,7 +249,7 @@ def test_build_verdict_applies_ai_delta(monkeypatch) -> None:
             risk_adjustment=20,
             suggested_label="malicious",
             confidence=0.9,
-            model="nvidia/llama-3.3-nemotron-super-49b-v1.5",
+            model=DEFAULT_NVIDIA_MODEL,
         ),
     )
     verdict = build_verdict(_bundle_with_comments())

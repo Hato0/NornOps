@@ -2,7 +2,7 @@
 
 Key format:
 
-    verdict:v1:{ioc_type}:{value}:ai={0|1}
+    verdict:v2:{ioc_type}:{value}:ai={0|1}
 
 Separate AI on/off entries so toggling enable_ai never serves the wrong blob.
 TTL defaults to 1 day (VERDICT_CACHE_TTL_SECONDS).
@@ -59,10 +59,14 @@ class VerdictCache:
         if not raw:
             return None
         try:
-            return CachedVerdict.model_validate_json(raw)
+            entry = CachedVerdict.model_validate_json(raw)
         except Exception as exc:
             logger.warning("verdict cache decode failed for %s: %s", key, exc)
             return None
+        # Older deployments stored provider failures for the full verdict TTL.
+        if entry.verdict.ai_context and entry.verdict.ai_context.error:
+            return None
+        return entry
 
     def set(
         self,
@@ -72,7 +76,7 @@ class VerdictCache:
         *,
         enable_ai: bool,
     ) -> CachedVerdict | None:
-        if self._client is None:
+        if self._client is None or (verdict.ai_context and verdict.ai_context.error):
             return None
         entry = CachedVerdict(verdict=verdict, cached_at=datetime.now(timezone.utc))
         key = self.key(ioc_type, value, enable_ai=enable_ai)
